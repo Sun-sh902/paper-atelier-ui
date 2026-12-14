@@ -1,0 +1,191 @@
+/*
+ * Paper Atelier UI — Dual-Theme Token Sheet
+ * Synthesized from Evenly (warm paper + carbon slab) & FlowAssert (Evidence Atelier).
+ *
+ * Light ("paper"):        warm parchment canvas, near-white sheets, carbon ink rules.
+ * Dark  ("night ledger"): warm graphite paper composed separately (never inverted).
+ */
+
+/* Metric-matched fallbacks to prevent CLS while Instrument Serif/Sans WOFF2 load */
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  font-style: normal;
+  src: local("Georgia");
+  size-adjust: 75.15%;
+  ascent-override: 131.74%;
+  descent-override: 41.25%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  font-style: italic;
+  src: local("Georgia Italic"), local("Georgia-Italic");
+  size-adjust: 77.44%;
+  ascent-override: 127.84%;
+  descent-override: 40.03%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Instrument Sans Fallback";
+  src: local("Arial"), local("Helvetica");
+  size-adjust: 100.85%;
+  ascent-override: 96.18%;
+  descent-override: 24.79%;
+  line-gap-override: 0%;
+}
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --pa-dur-fast: 120ms;
+  --pa-dur: 180ms;
+  --pa-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --pa-font-display: "Instrument Serif", "Instrument Serif Fallback", "Iowan Old Style", Georgia, "Songti SC", serif;
+  --pa-font-sans: "Instrument Sans Variable", "Instrument Sans", "Instrument Sans Fallback", "Geist", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --pa-font-mono: "IBM Plex Mono", "Geist Mono", "SF Mono", Menlo, ui-monospace, monospace;
+
+  /* Surfaces & ink */
+  --pa-canvas: #f3efe6;
+  --pa-surface: #fbf9f4;
+  --pa-surface-raised: #ffffff;
+  --pa-surface-sunken: #ece6d9;
+  --pa-hover: rgb(29 27 22 / 0.038);
+  --pa-active: rgb(29 27 22 / 0.068);
+
+  --pa-border: #d8d0bf;
+  --pa-border-subtle: #e6e0d2;
+  --pa-border-strong: #b9b09c;
+  --pa-rule: #1d1b16;
+
+  --pa-ink: #1d1b16;
+  --pa-ink-2: #4b473e;
+  --pa-ink-3: #6d675a;
+  --pa-ink-4: #a39c8b;
+
+  /* High-contrast carbon anchor slab (Evenly hero card) */
+  --pa-slab-bg: #181714;
+  --pa-slab-ink: #f4f1e8;
+  --pa-slab-ink-2: #b8b2a3;
+  --pa-slab-line: rgb(244 241 232 / 0.14);
+
+  /* Brand / assertion indigo */
+  --pa-brand: #2f3590;
+  --pa-brand-ink: #2a3085;
+  --pa-brand-soft: #e4e4f1;
+  --pa-brand-line: #c3c5e6;
+  --pa-on-brand: #ffffff;
+
+  /* Verdict mineral inks (never used for access/loading states) */
+  --pa-verified: #1d6b52;
+  --pa-verified-ink: #175943;
+  --pa-verified-soft: #dcefe6;
+  --pa-verified-line: #b2d7c6;
+
+  --pa-mismatch: #b8391c;
+  --pa-mismatch-ink: #a23117;
+  --pa-mismatch-soft: #f5e0d6;
+  --pa-mismatch-line: #e7b7a5;
+
+  --pa-pending: #9c6b0c;
+  --pa-pending-ink: #845a08;
+  --pa-pending-soft: #f2e6c8;
+  --pa-pending-line: #dfc58c;
+
+  --pa-unverified: #57534a;
+  --pa-unverified-ink: #4b473e;
+  --pa-unverified-soft: #ebe6da;
+  --pa-unverified-line: #b9b09c;
+
+  --pa-hatch: repeating-linear-gradient(135deg, var(--pa-unverified) 0 1.15px, transparent 1.15px 3.7px);
+  --pa-hatch-soft: repeating-linear-gradient(135deg, rgb(87 83 74 / 0.2) 0 1px, transparent 1px 5px);
+
+  /* Concentric radii: outer = inner + padding */
+  --pa-radius-card: 18px;
+  --pa-radius-inner: 12px;
+  --pa-radius-sm: 8px;
+  --pa-radius-xs: 4px;
+
+  /* Elevation & ambient paper light */
+  --pa-highlight: inset 0 1px 0 rgb(255 255 255 / 0.7);
+  --pa-shadow-1: 0 1px 2px rgb(29 27 22 / 0.045), 0 1px 1px rgb(29 27 22 / 0.025);
+  --pa-shadow-2: 0 2px 6px rgb(29 27 22 / 0.04), 0 14px 32px -12px rgb(29 27 22 / 0.14);
+  --pa-ring: 0 0 0 2px var(--pa-canvas), 0 0 0 4px var(--pa-brand);
+  --pa-paper-glow:
+    radial-gradient(1100px 560px at 85% -12%, rgb(29 107 82 / 0.075), transparent 58%),
+    radial-gradient(900px 480px at -8% 108%, rgb(184 57 28 / 0.055), transparent 58%);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --pa-canvas: #14120e;
+  --pa-surface: #1c1915;
+  --pa-surface-raised: #24201b;
+  --pa-surface-sunken: #110f0c;
+  --pa-hover: rgb(236 230 216 / 0.045);
+  --pa-active: rgb(236 230 216 / 0.075);
+
+  --pa-border: #34302a;
+  --pa-border-subtle: #29261f;
+  --pa-border-strong: #4d473d;
+  --pa-rule: #cfc7b5;
+
+  --pa-ink: #ece6d8;
+  --pa-ink-2: #bdb5a4;
+  --pa-ink-3: #8f8777;
+  --pa-ink-4: #645e52;
+
+  --pa-slab-bg: #26221c;
+  --pa-slab-ink: #f4efe3;
+  --pa-slab-ink-2: #b9b1a0;
+  --pa-slab-line: rgb(239 233 220 / 0.12);
+
+  --pa-brand: #9aa2ff;
+  --pa-brand-ink: #b4b9ff;
+  --pa-brand-soft: rgb(154 162 255 / 0.13);
+  --pa-brand-line: rgb(154 162 255 / 0.32);
+  --pa-on-brand: #14120e;
+
+  --pa-verified: #58b98a;
+  --pa-verified-ink: #82d4ab;
+  --pa-verified-soft: rgb(88 185 138 / 0.14);
+  --pa-verified-line: rgb(88 185 138 / 0.36);
+
+  --pa-mismatch: #e2654a;
+  --pa-mismatch-ink: #f0937d;
+  --pa-mismatch-soft: rgb(226 101 74 / 0.14);
+  --pa-mismatch-line: rgb(226 101 74 / 0.38);
+
+  --pa-pending: #cf962b;
+  --pa-pending-ink: #e3b35c;
+  --pa-pending-soft: rgb(207 150 43 / 0.14);
+  --pa-pending-line: rgb(207 150 43 / 0.36);
+
+  --pa-unverified: #8a8476;
+  --pa-unverified-ink: #b6ae9d;
+  --pa-unverified-soft: rgb(138 132 118 / 0.14);
+  --pa-unverified-line: #4d473d;
+
+  --pa-hatch: repeating-linear-gradient(135deg, rgb(182 174 157 / 0.8) 0 1.15px, transparent 1.15px 3.7px);
+  --pa-hatch-soft: repeating-linear-gradient(135deg, rgb(182 174 157 / 0.14) 0 1px, transparent 1px 5px);
+
+  --pa-highlight: inset 0 1px 0 rgb(236 230 216 / 0.045);
+  --pa-shadow-1: 0 1px 0 rgb(0 0 0 / 0.35), 0 14px 30px -22px rgb(0 0 0 / 0.7);
+  --pa-shadow-2: 0 2px 8px rgb(0 0 0 / 0.4), 0 18px 42px -16px rgb(0 0 0 / 0.78);
+  --pa-ring: 0 0 0 2px var(--pa-canvas), 0 0 0 4px var(--pa-brand);
+  --pa-paper-glow:
+    radial-gradient(1100px 560px at 85% -12%, rgb(88 185 138 / 0.065), transparent 58%),
+    radial-gradient(900px 480px at -8% 108%, rgb(226 101 74 / 0.055), transparent 58%);
+}
+
+@supports (corner-shape: squircle) {
+  .pa-card,
+  .pa-slab,
+  .pa-seg,
+  .pa-seg > button,
+  .pa-seal {
+    corner-shape: squircle;
+  }
+}
