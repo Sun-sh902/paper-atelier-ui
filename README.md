@@ -2,8 +2,6 @@
 
 An open, portable **Agent Skill** (`SKILL.md` + `references/`) that teaches AI coding agents the **"Warm Paper × Evidence Atelier"** editorial frontend design system, distilled from [evenly](https://github.com/Sun-sh902/evenly) and [FlowAssert](https://github.com/Sun-sh902/FlowAssert).
 
-> 面向 AI 编程 Agent 的通用前端设计 Skill：提炼自 [evenly](https://github.com/Sun-sh902/evenly) 与 [FlowAssert](https://github.com/Sun-sh902/FlowAssert) 的「温润纸墨 × 证据画室」设计体系，兼容 Antigravity、Codex CLI、Claude Code、Gemini CLI 与 Cursor。
-
 ---
 
 ## Design Principles Captured
